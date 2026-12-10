@@ -1,4 +1,4 @@
-# Лабораторная работа: ORM и миграции (Laravel)
+# Лабораторная работа №4
 
 ## Цель работы
 Освоить работу с данными через ORM, паттерн «Репозиторий» и механизм миграций на примере предметной области ВКР: фискализация реестров платежей с использованием облачной кассы Orange Data.
@@ -58,5 +58,26 @@ php artisan repo:test
 <img width="974" height="97" alt="image" src="https://github.com/user-attachments/assets/bb0bcfc2-9a28-4320-bd82-a4d84eb4d4ed" />
 
 <img width="555" height="177" alt="image" src="https://github.com/user-attachments/assets/dd4b3feb-04d3-41d8-8230-42cb36e1595a" />
+
+## REST API (ЛР 5)
+
+Слои приложения: контроллеры (`app/Http/Controllers`), схемы входа и выхода (`app/Http/Requests`, `app/Http/Resources`), сервисы (`app/Services`), репозитории (`app/Repositories`), доменные исключения (`app/Exceptions`).
+
+Запуск: `php artisan serve`, адрес `http://127.0.0.1:8000`.
+
+| Метод | Адрес | Описание |
+|---|---|---|
+| GET | /api/payments | Список платежей, фильтр `?status=pending` |
+| GET | /api/payments/{id} | Один платеж |
+| POST | /api/payments | Создание платежа |
+| PUT | /api/payments/{id} | Изменение платежа |
+| DELETE | /api/payments/{id} | Удаление платежа |
+| POST | /api/payments/{id}/fiscalize | Фискализация платежа (создание чека) |
+
+Есть бизнес-правило, что можно фискализировать один раз, поэтому повторный запрос возвращает код 409. 
+Для несуществующего платежа возвращается код 404, для неверных данных код 422. 
+Ответ облачной кассы Orange Data на этом этапе имитируется
+
+Во всех запросах нужен заголовок `Accept: application/json`.
 
 
